@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>For My Love 💕</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: "Arial", sans-serif;
+        flex-direction: column;
+      }
+
+      button {
+        padding: 20px 40px;
+        font-size: 24px;
+        border: none;
+        border-radius: 40px;
+        background: #ff4d6d;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s;
+        z-index: 10;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 26px;
+        animation: explode 1.5s ease-out forwards;
+        pointer-events: none;
+      }
+
+      @keyframes explode {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--x), var(--y)) scale(2);
+          opacity: 0;
+        }
+      }
+
+      #message {
+        font-size: 36px;
+        color: #fff;
+        margin-top: 30px;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      }
+    </style>
+  </head>
+
+  <body>
+    <button id="loveBtn">Click me 💌</button>
+    <div id="message">YA KALBA ❤️</div>
+
+    <script>
+      const btn = document.getElementById("loveBtn");
+      const msg = document.getElementById("message");
+
+      function playGlitterSound() {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        for (let i = 0; i < 12; i++) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.value = 800 + Math.random() * 1200;
+
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(ctx.currentTime + i * 0.03);
+          osc.stop(ctx.currentTime + i * 0.03 + 0.25);
+        }
+      }
+
+      btn.onclick = () => {
+        btn.style.display = "none";
+        playGlitterSound();
+
+        for (let i = 0; i < 45; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.innerHTML = "❤️";
+
+          const colors = ["#ff4d6d", "#ff7eb3"];
+          heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+          heart.style.left = "50%";
+          heart.style.top = "50%";
+
+          heart.style.setProperty("--x", (Math.random() - 0.5) * 500 + "px");
+          heart.style.setProperty("--y", (Math.random() - 0.5) * 500 + "px");
+
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 1500);
+        }
+
+        setTimeout(() => {
+          msg.style.opacity = 1;
+        }, 1600);
+      };
+    </script>
+  </body>
+</html>
